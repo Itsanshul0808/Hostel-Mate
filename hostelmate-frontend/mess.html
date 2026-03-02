@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mess Plans – HOSTELMATE</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .plan-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .plan-card:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-4px);
+        }
+
+        .plan-icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .plan-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .plan-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 12px 0;
+        }
+
+        .plan-price sub {
+            font-size: .75rem;
+            font-weight: 400;
+            color: var(--muted);
+        }
+
+        .plan-menu {
+            font-size: .85rem;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .plan-badge {
+            margin-bottom: 12px;
+        }
+
+        .subs-table {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-hero">
+        <h1>🍱 Mess Subscription Plans</h1>
+        <p>Healthy, affordable meals delivered every day to your hostel</p>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">Choose Your <span>Meal Plan</span></h2>
+        <div id="plans-list">
+            <div class="hm-loader">
+                <div class="spinner"></div> Loading plans...
+            </div>
+        </div>
+
+        <div class="subs-table">
+            <h2 class="section-title">My <span>Active Subscriptions</span></h2>
+            <div id="subs-list">
+                <div class="hm-loader">
+                    <div class="spinner"></div> Loading...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subscribe Modal -->
+    <div class="hm-modal-overlay" id="subscribe-modal">
+        <div class="hm-modal">
+            <h2 style="margin-bottom:4px;">🍽️ Subscribe to Plan</h2>
+            <p id="modal-plan-name" style="color:var(--muted);margin-bottom:20px;"></p>
+            <div class="form-group">
+                <label>Start Date</label>
+                <input type="date" id="sub-start" />
+            </div>
+            <div class="form-group">
+                <label>End Date</label>
+                <input type="date" id="sub-end" />
+            </div>
+            <p id="sub-cost-preview" style="font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:16px;">
+            </p>
+            <div style="display:flex;gap:10px;">
+                <button class="btn-hm btn-primary-hm" onclick="proceedToPayment()">Pay & Subscribe</button>
+                <button class="btn-hm btn-outline-hm" onclick="closeModal('subscribe-modal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/mess.js"></script>
+</body>
+
+</html>

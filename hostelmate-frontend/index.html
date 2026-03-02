@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HOSTELMATE – Login</title>
+  <meta name="description" content="Login to HOSTELMATE – your centralized hostel management platform."/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  <style>
+    body { padding-top: 0; }
+    .auth-page { padding: 20px; }
+    .divider { text-align:center; color:var(--muted); margin:18px 0; font-size:.85rem; position:relative; }
+    .divider::before,.divider::after { content:''; position:absolute; top:50%; width:40%; height:1px; background:var(--border); }
+    .divider::before { left:0; } .divider::after { right:0; }
+    .feature-row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:20px; }
+    .feature-pill { background:rgba(255,255,255,.15); color:white; padding:6px 14px; border-radius:50px; font-size:.8rem; font-weight:600; }
+    .split { display:grid; grid-template-columns:1fr 1fr; min-height:100vh; }
+    .split-left { background:var(--gradient); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:48px; color:white; }
+    .split-left h2 { font-size:2.4rem; font-weight:800; margin-bottom:12px; }
+    .split-left p  { opacity:.85; font-size:1.05rem; max-width:360px; text-align:center; }
+    .split-right { display:flex; align-items:center; justify-content:center; padding:40px 24px; background:var(--body-bg); }
+    .big-icon { font-size:5rem; margin-bottom:24px; }
+    @media(max-width:768px){ .split{grid-template-columns:1fr;} .split-left{display:none;} }
+  </style>
+</head>
+<body>
+<div class="split">
+  <!-- Left Panel -->
+  <div class="split-left">
+    <div class="big-icon">🏨</div>
+    <h2>HOSTELMATE</h2>
+    <p>Your all-in-one platform for hostel booking, mess subscription & essentials rental.</p>
+    <div class="feature-row">
+      <span class="feature-pill">🏠 PG Booking</span>
+      <span class="feature-pill">🍱 Mess Plans</span>
+      <span class="feature-pill">📦 Rentals</span>
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="split-right">
+    <div style="width:100%;max-width:420px;">
+      <div class="auth-logo">
+        <h1>HOSTEL<span>MATE</span></h1>
+        <p>Sign in to your account</p>
+      </div>
+
+      <div id="alert-box"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" required/>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required/>
+        </div>
+        <button type="submit" class="btn-hm btn-primary-hm" style="width:100%;justify-content:center;padding:14px;" id="login-btn">
+          Sign In
+        </button>
+      </form>
+
+      <div class="divider">or</div>
+      <p style="text-align:center;font-size:.9rem;color:var(--muted);">
+        Don't have an account? <a href="register.html" style="color:var(--primary);font-weight:600;">Register here</a>
+      </p>
+
+      <div style="margin-top:20px;background:var(--light);border-radius:var(--radius-sm);padding:14px;font-size:.82rem;color:var(--muted);">
+        <strong>Demo Credentials:</strong><br/>
+        Admin: admin@hostelmate.com / <em>Strong@123</em><br/>
+        Student: arjun@student.com / <em>Strong@123</em>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/auth.js"></script>
+</body>
+</html>

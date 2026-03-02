@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment – HOSTELMATE</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+        .payment-wrap {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 40px 16px;
+        }
+
+        .payment-summary {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .payment-summary table {
+            width: 100%;
+        }
+
+        .payment-summary td {
+            padding: 6px 0;
+            font-size: .92rem;
+        }
+
+        .payment-summary td:last-child {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .pay-method {
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: .9rem;
+            font-weight: 600;
+        }
+
+        .pay-method:hover,
+        .pay-method.selected {
+            border-color: var(--primary);
+            background: rgba(79, 70, 229, .06);
+            color: var(--primary);
+        }
+
+        .result-wrap {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .result-wrap.success-result {
+            display: block;
+        }
+
+        .result-wrap.fail-result {
+            display: block;
+        }
+
+        .result-icon {
+            font-size: 5rem;
+            margin-bottom: 12px;
+        }
+
+        .txn-box {
+            background: var(--light);
+            border-radius: var(--radius-sm);
+            padding: 14px;
+            margin: 16px 0;
+            font-size: .85rem;
+            word-break: break-all;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-hero">
+        <h1>💳 Secure Payment</h1>
+        <p>Complete your transaction to confirm the booking</p>
+    </div>
+
+    <div class="payment-wrap">
+
+        <!-- Payment Form -->
+        <div id="payment-form-section">
+            <div class="hm-form-wrap" style="margin-bottom:20px;">
+                <h2 style="margin-bottom:16px;font-size:1.2rem;">📋 Order Summary</h2>
+                <div class="payment-summary">
+                    <table>
+                        <tr>
+                            <td>Service</td>
+                            <td id="summary-type">—</td>
+                        </tr>
+                        <tr>
+                            <td>Description</td>
+                            <td id="summary-desc">—</td>
+                        </tr>
+                        <tr style="border-top:1px solid var(--border);">
+                            <td style="padding-top:10px;font-weight:700;">Total Amount</td>
+                            <td style="padding-top:10px;font-size:1.2rem;color:var(--primary);" id="summary-amount">₹0
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3 style="margin-bottom:12px;font-size:1rem;">Select Payment Method</h3>
+                <div class="card-grid">
+                    <div class="pay-method selected" onclick="selectMethod(this,'UPI')">📱 UPI</div>
+                    <div class="pay-method" onclick="selectMethod(this,'Card')">💳 Card</div>
+                    <div class="pay-method" onclick="selectMethod(this,'NetBanking')">🏦 Net Banking</div>
+                    <div class="pay-method" onclick="selectMethod(this,'Wallet')">👛 Wallet</div>
+                </div>
+
+                <div id="alert-box"></div>
+
+                <button class="btn-hm btn-primary-hm" id="pay-btn"
+                    style="width:100%;justify-content:center;padding:15px;font-size:1rem;margin-top:10px;"
+                    onclick="processPayment()">
+                    🔒 Pay Now
+                </button>
+                <p style="text-align:center;font-size:.8rem;color:var(--muted);margin-top:12px;">
+                    🔐 Sandbox simulation – no real money charged
+                </p>
+            </div>
+        </div>
+
+        <!-- Success Result -->
+        <div class="result-wrap success-result" id="success-result" style="display:none;">
+            <div class="result-icon">✅</div>
+            <h2 style="color:var(--success);">Payment Successful!</h2>
+            <p style="color:var(--muted);margin-top:8px;">Your booking has been confirmed.</p>
+            <div class="txn-box">
+                <strong>Transaction ID:</strong><br />
+                <span id="txn-id" style="color:var(--primary);font-weight:700;"></span>
+            </div>
+            <div id="confirm-id-box" style="margin-bottom:20px;"></div>
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                <a href="dashboard.html" class="btn-hm btn-primary-hm">🏠 Go to Dashboard</a>
+                <a href="hostels.html" class="btn-hm btn-outline-hm">Browse More</a>
+            </div>
+        </div>
+
+        <!-- Failure Result -->
+        <div class="result-wrap fail-result" id="fail-result" style="display:none;">
+            <div class="result-icon">❌</div>
+            <h2 style="color:var(--danger);">Payment Failed</h2>
+            <p style="color:var(--muted);margin-top:8px;">Your transaction could not be processed.</p>
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;">
+                <button class="btn-hm btn-primary-hm" onclick="retryPayment()">🔄 Retry Payment</button>
+                <a href="dashboard.html" class="btn-hm btn-outline-hm">Cancel</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/payment.js"></script>
+</body>
+
+</html>

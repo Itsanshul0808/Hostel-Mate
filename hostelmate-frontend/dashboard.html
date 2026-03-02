@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard – HOSTELMATE</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+        .welcome-bar {
+            background: var(--gradient);
+            color: white;
+            padding: 36px 24px;
+        }
+
+        .welcome-bar h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .welcome-bar p {
+            opacity: .85;
+            margin-top: 6px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+            margin-top: 36px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-6px);
+        }
+
+        .service-card .svc-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: .9rem;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: 36px;
+        }
+
+        .my-activity {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="welcome-bar" class="welcome-bar">
+        <div style="max-width:1200px;margin:0 auto;">
+            <h1>Welcome back, <span id="user-name">Student</span> 👋</h1>
+            <p>Manage your hostel, mess subscription, and essentials from one place.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">Our <span>Services</span></h2>
+        <div class="services-grid">
+            <div class="service-card" onclick="window.location.href='hostels.html'">
+                <div class="svc-icon">🏨</div>
+                <h3>PG / Hostel Booking</h3>
+                <p>Browse verified PGs and hostels. Filter by city, price, and availability. Book your ideal room
+                    instantly.</p>
+                <a href="hostels.html" class="btn-hm btn-primary-hm" style="justify-content:center;width:100%;">
+                    Browse Hostels
+                </a>
+            </div>
+            <div class="service-card" onclick="window.location.href='mess.html'">
+                <div class="svc-icon">🍱</div>
+                <h3>Mess Subscription</h3>
+                <p>Choose from Veg, Non-Veg, or both. Get affordable monthly meal plans delivered at your hostel.</p>
+                <a href="mess.html" class="btn-hm btn-primary-hm" style="justify-content:center;width:100%;">
+                    View Mess Plans
+                </a>
+            </div>
+            <div class="service-card" onclick="window.location.href='rentals.html'">
+                <div class="svc-icon">📦</div>
+                <h3>Essentials Rental</h3>
+                <p>Rent refrigerators, mattresses, study tables, chairs, and more—for the exact period you need.</p>
+                <a href="rentals.html" class="btn-hm btn-primary-hm" style="justify-content:center;width:100%;">
+                    Browse Items
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <h2 class="section-title" style="margin-top:48px;">My <span>Activity</span></h2>
+        <div class="quick-stats" id="quick-stats">
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#ede9fe;">🏷️</div>
+                <div class="stat-info">
+                    <h3 id="stat-bookings">—</h3>
+                    <p>Active Bookings</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#d1fae5;">🍽️</div>
+                <div class="stat-info">
+                    <h3 id="stat-subs">—</h3>
+                    <p>Mess Subscriptions</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#fef3c7;">📦</div>
+                <div class="stat-info">
+                    <h3 id="stat-rentals">—</h3>
+                    <p>Active Rentals</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#dbeafe;">💳</div>
+                <div class="stat-info">
+                    <h3 id="stat-payments">—</h3>
+                    <p>Payments Made</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+
+</html>

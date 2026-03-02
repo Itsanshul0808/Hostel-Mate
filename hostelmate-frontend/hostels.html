@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browse Hostels – HOSTELMATE</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+        .hostel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .hostel-card {
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .hostel-card:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-4px);
+        }
+
+        .hostel-thumb {
+            height: 160px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .hostel-body {
+            padding: 18px;
+        }
+
+        .hostel-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .hostel-city {
+            color: var(--muted);
+            font-size: .85rem;
+            margin-bottom: 10px;
+        }
+
+        .hostel-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .hostel-price {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .hostel-actions {
+            display: flex;
+            gap: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-hero">
+        <h1>🏨 Browse PG & Hostels</h1>
+        <p>Find your perfect accommodation across top cities</p>
+    </div>
+
+    <div class="section">
+        <!-- Search / Filter Bar -->
+        <div class="filter-bar">
+            <div class="form-group">
+                <label>Search City</label>
+                <input type="text" id="filter-city" placeholder="e.g. Bangalore" />
+            </div>
+            <div class="form-group">
+                <label>Min Price (₹/mo)</label>
+                <input type="number" id="filter-min" placeholder="0" />
+            </div>
+            <div class="form-group">
+                <label>Max Price (₹/mo)</label>
+                <input type="number" id="filter-max" placeholder="50000" />
+            </div>
+            <div class="form-group">
+                <label>Availability</label>
+                <select id="filter-avail">
+                    <option value="">All</option>
+                    <option value="true">Available Only</option>
+                </select>
+            </div>
+            <button class="btn-hm btn-primary-hm" onclick="searchHostels()" style="align-self:flex-end;">
+                🔍 Search
+            </button>
+            <button class="btn-hm btn-outline-hm" onclick="loadHostels()" style="align-self:flex-end;">
+                Reset
+            </button>
+        </div>
+
+        <div id="hostel-list">
+            <div class="hm-loader">
+                <div class="spinner"></div> Loading hostels...
+            </div>
+        </div>
+    </div>
+
+    <!-- Room Modal -->
+    <div class="hm-modal-overlay" id="room-modal">
+        <div class="hm-modal">
+            <h2 style="margin-bottom:16px;">🛏️ Available Rooms</h2>
+            <div id="room-list"></div>
+            <button class="btn-hm btn-outline-hm" style="margin-top:16px;"
+                onclick="closeModal('room-modal')">Close</button>
+        </div>
+    </div>
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/hostel.js"></script>
+</body>
+
+</html>

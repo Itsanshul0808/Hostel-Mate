@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Essentials Rental – HOSTELMATE</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .item-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 22px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .item-card:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-4px);
+        }
+
+        .item-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .item-name {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .item-cat {
+            font-size: .8rem;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .item-rate {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .cost-calc-box {
+            background: var(--light);
+            border-radius: var(--radius-sm);
+            padding: 14px;
+            margin-top: 10px;
+        }
+
+        .my-rentals {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-hero">
+        <h1>📦 Essentials Rental</h1>
+        <p>Rent everything you need for your hostel room – pay only for what you use</p>
+    </div>
+
+    <div class="section">
+        <!-- Filter -->
+        <div class="filter-bar" style="margin-bottom:24px;">
+            <div class="form-group">
+                <label>Filter by Category</label>
+                <select id="filter-cat">
+                    <option value="">All Categories</option>
+                    <option value="Appliance">Appliance</option>
+                    <option value="Furniture">Furniture</option>
+                    <option value="Accessories">Accessories</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Show</label>
+                <select id="filter-avail">
+                    <option value="all">All Items</option>
+                    <option value="available">Available Only</option>
+                </select>
+            </div>
+            <button class="btn-hm btn-primary-hm" onclick="filterItems()" style="align-self:flex-end;">Filter</button>
+            <button class="btn-hm btn-outline-hm" onclick="loadItems()" style="align-self:flex-end;">Reset</button>
+        </div>
+
+        <h2 class="section-title">Available <span>Items</span></h2>
+        <div id="items-list">
+            <div class="hm-loader">
+                <div class="spinner"></div> Loading items...
+            </div>
+        </div>
+
+        <div class="my-rentals">
+            <h2 class="section-title">My <span>Rentals</span></h2>
+            <div id="my-rentals-list">
+                <div class="hm-loader">
+                    <div class="spinner"></div> Loading...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rent Modal -->
+    <div class="hm-modal-overlay" id="rent-modal">
+        <div class="hm-modal">
+            <h2 style="margin-bottom:4px;">📦 Rent Item</h2>
+            <p id="modal-item-name" style="color:var(--muted);margin-bottom:20px;"></p>
+            <div class="form-group">
+                <label>Start Date</label>
+                <input type="date" id="rent-start" />
+            </div>
+            <div class="form-group">
+                <label>End Date</label>
+                <input type="date" id="rent-end" />
+            </div>
+            <div class="cost-calc-box" id="cost-preview" style="display:none;">
+                <strong>💰 Estimated Cost:</strong>
+                <span id="cost-amount" style="color:var(--primary);font-size:1.1rem;font-weight:800;"></span>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:18px;">
+                <button class="btn-hm btn-primary-hm" onclick="proceedToRentalPayment()">Pay & Rent</button>
+                <button class="btn-hm btn-outline-hm" onclick="closeModal('rent-modal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/rental.js"></script>
+</body>
+
+</html>
